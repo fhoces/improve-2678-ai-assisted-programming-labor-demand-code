@@ -5,8 +5,8 @@
 | Study | AI-Assisted Programming and Labor Demand |
 | Authors | Lindsey Raymond and Eleanor Wiske Dillon, 2026 |
 | Version used | arXiv 2611.31083, version 1 (title page dated 6 November 2026), https://arxiv.org/abs/2611.31083 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, from the firm records the authors describe to the main estimate, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, from the firm records the authors describe to the main estimate, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 6.05 dollars at API list prices: 3.02 for the searches, the code and its checks and 3.03 for the second check and this repository |
