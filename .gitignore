@@ -1,0 +1,9 @@
+__pycache__/
+*.pdf
+*.zip
+improved/fake/
+improved/inputs/*
+!improved/inputs/README.txt
+!improved/inputs/SOURCES.tsv
+improved/out/panel_quarterly.csv
+improved/out/firms_kept.csv

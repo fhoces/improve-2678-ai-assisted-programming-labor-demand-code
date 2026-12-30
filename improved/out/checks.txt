@@ -1,0 +1,29 @@
+passed	T0 imputation estimator against dummy-variable least squares (largest gap < 1e-8)	4.72e-15
+passed	T1 firms kept: same set as the truth file	531 vs 531; 0 differ
+passed	T1 step count 'initial sample (accounts)'	862 vs 862
+passed	T1 step count 'matched to Revelio (firms)'	743 vs 743
+passed	T1 step count 'match quality filter'	689 vs 689
+passed	T1 step count 'private firms'	655 vs 655
+passed	T1 step count 'headquarters in the Americas or Europe'	531 vs 531
+passed	T2 same firm-quarter rows as the truth file	9558 vs 9558
+passed	T2 technical hires by firm-quarter (largest gap < 1e-6)	4.55e-13
+passed	T2 technical separations by firm-quarter (largest gap < 1e-6)	4.55e-13
+passed	T2 adoption D by firm-quarter (cells that differ)	0
+passed	T2 event time by firm-quarter (cells that differ)	0
+passed	T6 reduced form (log hires, positive quarters) against dummy version, 21 zero quarters (gap < 1e-8)	1.04e-14
+passed	T6 first stage (full panel) against dummy version (gap < 1e-8)	6.11e-16
+passed	T3 low-noise panel, hires, Wald at +1 within 0.05 of the planted -0.20	-0.197 vs -0.20
+passed	T3 low-noise panel, hires, Wald at +2 within 0.05 of the planted -0.20	-0.197 vs -0.20
+passed	T3 low-noise panel, hires, Wald at +3 within 0.05 of the planted -0.20	-0.200 vs -0.20
+passed	T3 low-noise panel, hires, Wald at +4 within 0.05 of the planted -0.20	-0.205 vs -0.20
+passed	T3 low-noise panel, separations, Wald at +1 within 0.05 of the planted +0.00	-0.009 vs 0.00
+passed	T3 low-noise panel, separations, Wald at +2 within 0.05 of the planted +0.00	-0.007 vs 0.00
+passed	T3 low-noise panel, separations, Wald at +3 within 0.05 of the planted +0.00	-0.013 vs 0.00
+passed	T3 low-noise panel, separations, Wald at +4 within 0.05 of the planted +0.00	-0.011 vs 0.00
+passed	T4 bootstrap: both legs on the same draw (Y = FE + c*D gives c in every draw, gap < 1e-8)	2.04e-14
+passed	T7 last-treated cohort = reviews after December 2023 (firm-quarters that differ)	0
+passed	T8 account inactive only in September 2022 leaves the sample	firm 500021 dropped
+passed	T9 licences of two accounts summed in the licence filter (60% each: dropped; 45% each: kept)	firm 500441: 60% dropped, 45% kept
+passed	T5 printed arithmetic: -0.073 / 0.215 rounds to -0.340	-0.3395 vs -0.34
+passed	T5 printed arithmetic: exp(-0.340) - 1 rounds to -29 percent	-28.82 vs -29
+28 of 28 checks passed.

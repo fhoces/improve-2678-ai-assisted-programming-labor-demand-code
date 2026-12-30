@@ -1,0 +1,32 @@
+{
+  "_note": "Every choice the paper leaves open, with its place in the paper. See out/choices.tsv for the reasons.",
+  "files": {
+    "licences": "github_licences.csv",
+    "crm": "github_crm_2022_12.csv",
+    "match": "github_revelio_match.csv",
+    "company": "revelio_company.csv",
+    "workforce": "revelio_workforce_role_k150.csv",
+    "role_map": "role_k150_to_technical.csv",
+    "public_keywords": "public_sector_keywords.txt",
+    "manual_drops": "manual_review_drops.csv"
+  },
+  "role_map": "role_k150_to_technical.csv (sections 3.3, B.1; the list is not printed)",
+  "technical_roles": ["software engineer", "data engineer", "quality-assurance engineer", "infrastructure engineer",
+                      "systems engineer", "cybersecurity engineer", "design engineer", "application developer"],
+  "swe_role": "software engineer",
+  "active_month": "2022-09",
+  "launch_month": "2023-01",
+  "agent_confidence_kept": ["high", "medium"],
+  "duplicate_review_rule": "earliest",
+  "prelaunch_first": "2021-01",
+  "prelaunch_last": "2022-12",
+  "public_naics2": [92],
+  "regions_kept": ["Northern America", "Central America and the Caribbean", "Southern America",
+                   "Northern Europe", "Western Europe", "Southern Europe"],
+  "panel_first": "2021-01",
+  "panel_last": "2025-06",
+  "last_treated_after": "2023-12",
+  "horizons": [1, 2, 3, 4],
+  "bootstrap_draws": 1000,
+  "seed": 2678
+}

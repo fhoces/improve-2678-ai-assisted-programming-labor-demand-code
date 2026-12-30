@@ -1,0 +1,26 @@
+switch	option chosen	place in the paper	why
+role_map	input file role_k150_to_technical.csv	section 3.3; Appendix B.1	the list linking the 150 clusters to the eight roles is not printed: a missing input of a stated step
+technical_roles	software, data, quality-assurance, infrastructure, systems, cybersecurity and design engineers; application developers	section 3.3	as printed
+swe_role	software engineer	Appendix B.5	the role used in the filter "zero software engineers"
+active_month	2022-09, GitHub Enterprise licences > 0	sections 3.1, B.7	"active GitHub customers as of September 2022"
+launch_month	2023-01; review must be in or after it; blank review drops the account	sections 2.3, 3.1; Table A.3 note	first post-launch review, fixed before launch
+agent_confidence_kept	high, medium (algorithmic matches all kept)	Appendix B.4	as printed
+duplicate_review_rule	earliest review and earliest adoption; licences summed	Appendix B.4 ("consolidate")	rule not given; the first review of the consolidated firm
+prelaunch window	2021-01 to 2022-12	Appendix B.5	"prior to GitHub Copilot's launch"
+filter A	drop if pre-launch total headcount or software-engineer headcount is zero in every month	Appendix B.5	as printed
+filter B	drop if mean monthly pre-launch total headcount < GitHub Enterprise licences in the active month	Appendix B.5	the paper says "the number of GitHub licenses it purchased"; the month is not given
+public sector	NAICS2 = 92, plus optional keyword and manual-review files (default none)	Appendix B.7 note 15	keyword list and manual review not printed
+regions_kept	the six regions listed (Eastern Europe is not among them)	Appendix B.7 note 16	as printed; the note's sentence on excluded regions names only Asia, Africa, the Middle East and Oceania
+balanced panel	every kept firm, every month 2021-01 to 2025-06; absent rows count as zero	section 3.3	"balanced panel"
+technical hires	sum of inflows over the clusters mapped to the eight roles	section 3.3	as printed
+quarter	calendar quarter; quarterly hires = sum of the three months	section 4.2	"aggregate the data to the quarterly level"; calendar-period fixed effects
+log outcome	log of quarterly hires on quarters with positive hires	section 4.2	intensive margin (Chen and Roth)
+adoption D	1 from the first month with Copilot licences > 0, absorbing; quarterly D = last month of the quarter	section 3.1; Table A.9 note	"having adopted" at the horizon
+first-stage sample	full balanced firm-quarter panel	Table A.9 column (2)	identical in Panels A and B, which have different positive-flow samples
+event time	calendar quarter of t minus calendar quarter of the review month	Table A.9 note	"Quarter 0 is omitted"
+last_treated_after	2023-12: later reviews enter only before their review, never treated	section 4.2	"Cohorts with contract reviews after 2023"
+untreated cells	every quarter before the review (no anticipation window)	section 4.2	no anticipation assumed
+non-imputable treated cells	dropped and counted in out/main.txt	Borusyak, Jaravel and Spiess (2024)	firm or quarter with no untreated cell
+horizon effect	unweighted mean over treated cells at the horizon	section 4.2	"All regressions are unweighted"
+bootstrap	1,000 firm draws with replacement, same draw for both legs, percentile 2.5 and 97.5 of the ratio, seed 2678	section 4.2	as printed; the seed is ours
+standard errors	standard deviation of the bootstrap draws of each leg	section 4.2; Table A.9	the analytic clustered variance of Borusyak, Jaravel and Spiess is not built; the paper's standard errors may differ slightly

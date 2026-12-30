@@ -1,0 +1,8 @@
+file	public address	date	sha256
+paper (arXiv 2611.31083 version 1, PDF; read only, not an input of the code)	https://arxiv.org/abs/2611.31083	2026-12-29 (copy saved by the census project on 2026-12-04)	f44169bd0b6bb333f733e5870b79ffa8ccb097a032929a55e0bd5831ce7a9efc
+github_licences.csv (GitHub licence snapshots, monthly 2021-01 to 2025-11)	none: private to GitHub (Microsoft)	not obtained (2026-12-29)	none
+github_crm_2022_12.csv (GitHub CRM snapshot of December 2022, first post-launch review month)	none: private to GitHub	not obtained (2026-12-29)	none
+github_revelio_match.csv (GitHub account to Revelio RCID match table with method and confidence)	none: built by the authors from private records	not obtained (2026-12-29)	none
+revelio_company.csv (Revelio company file: RCID, name, NAICS2, headquarters region)	none: Revelio Labs, licensed (WRDS)	not obtained (2026-12-29)	none
+revelio_workforce_role_k150.csv (Revelio workforce dynamics by firm, month and 150-cluster role, adjusted series)	none: Revelio Labs, licensed (WRDS)	not obtained (2026-12-29)	none
+role_k150_to_technical.csv (map from the 150 clusters to the eight technical roles)	none: not printed in the paper	not obtained (2026-12-29)	none

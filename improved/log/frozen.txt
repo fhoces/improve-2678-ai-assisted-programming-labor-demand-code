@@ -1,0 +1,112 @@
+FROZEN NOTE, study 2678, "AI-Assisted Programming and Labor Demand" (L. Raymond and E. W. Dillon, arXiv 2611.31083
+version 1, title page dated 6 November 2026). Written Tue Dec 29 15:59:43 PST 2026 (clock from `date`), before any code
+was written or run.
+
+WHAT THIS BUILD IS
+Code alone, written from the paper (route 3). The licence and contract-review records are GitHub's, the hiring records
+come from Revelio Labs (a private vendor); neither is posted, and no package of the authors exists (log/search.txt).
+The code can run only on made-up files here. Made-up data never give a number of the paper, and nothing below is
+compared with the paper's numbers. Level sought: 4, mark "our code, never run on the authors' data".
+The list that turns Revelio's 150 job clusters into the eight technical roles is not printed: it is a missing input of a
+stated step (precedents 1892, 3485), so it is a named input file, not a stop.
+
+MAIN NUMBER AND ITS PLACE
+Appendix Table A.9, Panel A (technical hires), quarter +4, column (3): Wald estimate -0.340 log points; column (4) 95
+percent firm-block bootstrap percentile interval [-0.948, 0.088]; reduced form (col. 1) -0.073 (0.051); first stage
+(col. 2) 0.215 (0.039). Text, section 6.1.1: a 29 percent decline in quarterly technical hiring; abstract: 29 percent.
+Same table for whoever runs the code on the real data: quarters +1 to +3, reduced form -0.021 (0.020), -0.050 (0.031),
+-0.063 (0.039); first stage 0.057 (0.015), 0.107 (0.024), 0.161 (0.032); Wald -0.365, -0.467, -0.391; intervals
+[-1.351, 0.354], [-1.205, 0.083], [-1.020, 0.046]. Panel B (separations) uses the same code with the outflow column.
+Match rule (for a future run on the real data, not used here): within 4 percent in levels and the same direction; AND,
+when the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the
+printed digits. Both conditions hold together. For -0.340 the band is -0.3264 to -0.3536.
+
+INPUTS (none obtained; all private; the code reads them by argument)
+1 GitHub licence snapshots, monthly, January 2021 to November 2025: account, month, GitHub Enterprise licences,
+  GitHub Copilot licences (section 3.1).
+2 GitHub CRM snapshot of December 2022: account, first post-launch scheduled contract review month (sections 2.3, 3.1).
+3 GitHub-to-Revelio match table: account, Revelio company id (RCID), match method (algorithmic or agent), agent
+  confidence (high, medium, low, no_match) (Appendix B.3, B.4).
+4 Revelio company file: RCID, two-digit NAICS, headquarters region (Revelio region names), organisation name (B.7).
+5 Revelio workforce file by firm, month and 150-cluster role: adjusted headcount, inflows (hires), outflows
+  (separations) (sections 3.2, B.1, B.2: the adjusted series are used).
+6 The map from the 150 clusters to the eight technical roles (not printed; section 3.3 names the eight roles).
+The agent-assisted matching itself (Claude Sonnet 4.6, Google site search, human review) is upstream of input 3 and is
+not rebuilt: no model is called.
+
+EQUATIONS (section 4.2, equations 3 to 5)
+D_it = a_i + l_t + sum_l pi_l 1{t - R_i = l} + e_it ; Y_it = a_i + l_t + sum_l rho_l 1{t - R_i = l} + u_it ;
+theta_l = rho_l / pi_l. Imputation estimator of Borusyak, Jaravel and Spiess (2024): firm and calendar-period effects
+fitted on untreated observations only, Y(0) imputed for treated ones, effect at horizon l = mean over treated
+observations at l. Unweighted. Firm-block bootstrap, 1,000 draws, both legs and their ratio on the same draw, 95
+percent percentile interval.
+
+CHOICES the paper leaves open or states (switch name in code/config.json = option chosen; place; why)
+ 1 role_map = input file (input 6). Not printed; section 3.3, B.1. Missing input of a stated step.
+ 2 swe_role = "software engineer" (the role used in the "zero software engineers" filter; B.5).
+ 3 active_month = 2022-09; active = GitHub Enterprise licences > 0 that month (3.1, B.7).
+ 4 launch_month = 2023-01; a review must be in or after it; a blank review drops the account (2.3, 3.1, A.3 note).
+ 5 agent_confidence_kept = high, medium; algorithmic matches all kept; no RCID dropped (B.4).
+ 6 duplicates (several accounts, one RCID) = consolidated: licences summed by month, review = earliest of the
+   accounts, adoption = earliest (B.4 says "consolidate"; the rule is not given; earliest is the conservative reading
+   of a first review).
+ 7 prelaunch window for the filters = 2021-01 to 2022-12 (B.5 "prior to GitHub Copilot's launch").
+ 8 filter A = drop if pre-launch total headcount is zero in every month, or software-engineer headcount zero in every
+   month (B.5 "zero recorded total employment or zero software engineers ... prior to launch").
+ 9 filter B = drop if mean monthly pre-launch total headcount < GitHub Enterprise licences in the active month (B.5
+   "the number of GitHub licenses it purchased"; the active month is the sample's licence baseline).
+10 public sector = NAICS2 == 92, plus organisation names matching an optional keyword file, plus an optional file of
+   RCIDs removed on manual review (B.7 note 15). Keyword list and manual list are not printed: default none.
+11 regions_kept = the six Revelio regions named in B.7 note 16: three for the Americas (north, central with the
+   Caribbean, south) and three for Europe (north, west, south); the exact labels are in code/config.json.
+12 panel = every kept firm, every month 2021-01 to 2025-06; a firm-month-role row absent from the Revelio file counts
+   as zero hires (balanced panel, 3.3).
+13 technical hires = sum of inflows over the clusters mapped to the eight roles (3.3).
+14 quarter = calendar quarter; quarterly hires = sum of the three monthly values (4.2 "aggregate the data to the
+   quarterly level"; calendar-period fixed effects).
+15 log outcome = log of quarterly hires, only on quarters with positive hires (4.2, Chen and Roth).
+16 adoption D = 1 from the first month with Copilot licences > 0, absorbing (3.1); quarterly D = D of the last month
+   of the quarter (an indicator "having adopted" at that horizon, A.9 note).
+17 first stage on the full balanced firm-quarter panel, not on the quarters with positive hires: column (2) of Table A.9
+   is identical in Panels A and B, which have different positive-flow samples.
+18 event time l = calendar quarter of t minus calendar quarter of the review month; l = 0 is the review quarter
+   (A.9: "Quarter 0 is omitted").
+19 last_treated_after = 2023-12: firms whose review is after December 2023 enter only before their review and are
+   never treated in estimation (4.2).
+20 untreated observations = every l < 0 (no anticipation window), plus the pre-review quarters of the last-treated
+   cohort; post-review quarters of that cohort are dropped.
+21 a treated observation whose firm or quarter has no untreated observation cannot be imputed: dropped and counted
+   (Borusyak, Jaravel and Spiess).
+22 effect at horizon l = unweighted mean over imputable treated observations at l (4.2, "unweighted").
+23 bootstrap = 1,000 draws of firms with replacement, a repeated firm counted as a new firm, same draw for both legs;
+   percentile 2.5 and 97.5 of the ratio; seed 2678. Standard errors printed beside the two legs = standard deviation of
+   the bootstrap draws (firm-clustered). The analytic clustered variance of Borusyak, Jaravel and Spiess is not
+   built: a named difference with the paper's standard errors.
+
+TESTS THAT MUST FAIL WHEN AN ERROR IS PLANTED (test/planted.py; each run on a copy of the code)
+ P1 firm-quarter misaligned (month-to-quarter index shifted by one month);
+ P2 a non-technical cluster counted as technical (clusters with "Engineer" in the name kept, e.g. sales engineers);
+ P3 the instrument dated a quarter late (event time measured from the quarter after the review);
+ P4 levels of hires in place of logs;
+ P5 low-confidence agent matches kept;
+ P6 a wrong region filter (Southern Europe left out);
+ P7 duplicate accounts not consolidated (first account kept: wrong merge);
+ P8 quarterly hires from the last month of the quarter only (wrong aggregation);
+ P9 first stage on the positive-hires sample;
+ P10 post-review quarters of the last-treated cohort kept as untreated;
+ P11 the two legs of the bootstrap drawn independently.
+Tests: T0 the imputation estimator against a dummy-variable least-squares fit on a small panel; T1 the firms kept
+against the generator's own list with a reason per dropped firm; T2 the firm-quarter panel (technical hires, D, event
+time) against the generator's truth file, made without the code's map file; T3 recovery of the effect planted in a
+low-noise made-up panel at quarters +1 to +4; T4 every bootstrap draw gives the exact ratio when Y = FE + c*D; T5
+(printed values only, in test/) -0.073 / 0.215 rounds to -0.340 and exp(-0.340) - 1 rounds to -29 percent.
+Made-up panels: firms of many countries and regions (some to be dropped), staggered reviews across 2023 plus some in
+2024 and 2025 and some blank, quarters with zero hires, Revelio rows missing for months with no activity, non-technical
+clusters with "Engineer" in their names. The planted effect in the generator is ours (-0.20 log points on technical
+hires after adoption), never a printed number.
+
+WHAT I HAD SEEN BEFORE WRITING THIS
+The paper's printed results (Table A.9, Table 1, the text). No output of ours: no code existed.
+
+Note added 29 December 2026, repository copy: the list of six region names under choice 11 is paraphrased here, as are
+all quotes of the paper of 12 or more words; the working copy of this note keeps the original wording. Nothing else changed.
